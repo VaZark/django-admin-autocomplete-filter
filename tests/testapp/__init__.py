@@ -1,1 +1,1 @@
-default_app_config = 'tests.testapp.apps.TestappConfig'
+default_app_config = "tests.testapp.apps.TestappConfig"

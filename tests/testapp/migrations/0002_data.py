@@ -5,7 +5,7 @@ from django.db import migrations
 
 
 def load_fixture(apps, schema_editor):
-    call_command('loaddata', 'fixture', app_label='testapp')
+    call_command("loaddata", "fixture", app_label="testapp")
 
 
 def unload_fixture(apps, schema_editor):
@@ -20,9 +20,8 @@ def unload_fixture(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('testapp', '0001_initial'),
+        ("testapp", "0001_initial"),
     ]
 
     operations = [
