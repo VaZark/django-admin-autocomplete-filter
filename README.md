@@ -1,6 +1,3 @@
-[![PyPI version](https://badge.fury.io/py/django-admin-autocomplete-filter.svg?kill_cache=1)](https://badge.fury.io/py/django-admin-autocomplete-filter)
-
-
 Django Admin Autocomplete Filter
 ================================
 A simple Django app to render list filters in django admin using an autocomplete widget. This app is heavily inspired by [dal-admin-filters.](https://github.com/shamanu4/dal_admin_filters)
@@ -32,13 +29,32 @@ Features:
 Installation:
 -------------
 
-You can install it via pip.  To get the latest version clone this repo.
+You can install it via pip or uv. To get the latest version, clone this repo and install it locally.
 
 ```shell script
 pip install django-admin-autocomplete-filter
 ```
 
+Or with uv:
+
+```shell script
+uv pip install django-admin-autocomplete-filter
+```
+
 Add `admin_auto_filters` to your `INSTALLED_APPS` inside settings.py of your project.
+
+Development:
+------------
+
+This project uses uv for dependency management and Ruff for linting/formatting.
+
+```shell script
+uv sync --dev
+uv run ruff check .
+uv run ruff format .
+uv run python tests_manage.py test
+uv build
+```
 
 
 Usage:

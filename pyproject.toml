@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-admin-autocomplete-filter"
+version = "0.5"
+description = "A Django admin app that renders list filters with autocomplete widgets"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "LGPL-3.0-or-later" }
+authors = [
+  { name = "Farhan Khan", email = "farhan0581@gmail.com" },
+]
+keywords = ["django", "admin", "autocomplete", "filters"]
+classifiers = [
+  "Framework :: Django",
+  "Framework :: Django :: 2.0",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = ["Django>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/farhan0581/django-admin-autocomplete-filter"
+Repository = "https://github.com/farhan0581/django-admin-autocomplete-filter"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["admin_auto_filters*"]
+
+[tool.setuptools.package-data]
+admin_auto_filters = ["templates/**/*.html", "static/**/*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8.0",
+  "build>=1.2.0",
+  "twine>=5.0.0",
+]
