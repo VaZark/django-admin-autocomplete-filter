@@ -4,9 +4,12 @@ from django.contrib import admin
 from django.contrib.admin.widgets import AutocompleteSelect as Base
 from django.db.models.constants import LOOKUP_SEP  # this is '__'
 from django.db.models.fields.related import ForeignObjectRel
-from django.db.models.fields.related_descriptors import (
+from django.db.models.fields.related_descriptors import  (
+    ForwardManyToOneDescriptor,
+    ForwardOneToOneDescriptor,
     ManyToManyDescriptor,
     ReverseManyToOneDescriptor,
+    ReverseOneToOneDescriptor,
 )
 from django.forms.widgets import MEDIA_TYPES, Media, media_property
 from django.shortcuts import reverse
@@ -104,6 +107,15 @@ class AutocompleteFilter(admin.SimpleListFilter):
             # includes ManyToOneRel, ManyToManyRel
             # also includes OneToOneRel - not sure how this would be used
             related_model = field_desc.related_model
+        elif isinstance(field_desc, ReverseOneToOneDescriptor):
+            related_model = field_desc.related.related_model
+        elif isinstance(
+            field_desc,
+            ForwardManyToOneDescriptor | ForwardOneToOneDescriptor,
+        ):
+            related_model = field_desc.field.remote_field.model
+        elif hasattr(field_desc, 'descriptor'):
+            return field_desc.descriptor.get_queryset()
         else:
             # Primarily for ForeignKey/ForeignKeyDeferredAttribute.
             # This also covers forward and reverse one-to-one descriptors.
